@@ -38,23 +38,20 @@
       const errorPeso = document.getElementById("errorPeso");
       const errorEstatura = document.getElementById("errorEstatura");
 
-      // Limpiar mensajes previos
       errorPeso.textContent = "";
       errorEstatura.textContent = "";
       resultadoDiv.textContent = "";
 
-      // Validaciones
       if (isNaN(peso) || peso <= 0) {
-        errorPeso.textContent = "⚠️ Ingresa un peso válido (mayor a 0).";
+        errorPeso.textContent = "⚠️ Ingresa un peso valido (mayor a 0).";
         return;
       }
 
       if (isNaN(estatura) || estatura <= 0) {
-        errorEstatura.textContent = "⚠️ Ingresa una estatura válida (mayor a 0).";
+        errorEstatura.textContent = "⚠️ Ingresa una estatura valida (mayor a 0).";
         return;
       }
 
-      // Cálculo del IMC
       const imc = peso / (estatura * estatura);
       let interpretacion = "";
 
@@ -77,4 +74,5 @@
   </script>
 </body>
 </html>
+
 
