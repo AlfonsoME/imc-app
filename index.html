@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de IMC</title>
+  <style>
+    body { font-family: Arial; background: #f4f4f9; }
+    .container { width: 300px; margin: 50px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0px 4px 8px rgba(0,0,0,0.1); }
+    input, button { width: 100%; margin-top: 10px; padding: 8px; }
+    #resultado { margin-top: 15px; font-weight: bold; }
+    .error { color: red; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Calculadora de IMC</h2>
+    <form id="imcForm">
+      <label for="peso">Peso (kg):</label>
+      <input type="number" id="peso" step="0.1" required>
+      <div id="errorPeso" class="error"></div>
+
+      <label for="estatura">Estatura (m):</label>
+      <input type="number" id="estatura" step="0.01" required>
+      <div id="errorEstatura" class="error"></div>
+
+      <button type="submit">Calcular</button>
+    </form>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    document.getElementById("imcForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const peso = parseFloat(document.getElementById("peso").value);
+      const estatura = parseFloat(document.getElementById("estatura").value);
+      const resultadoDiv = document.getElementById("resultado");
+      const errorPeso = document.getElementById("errorPeso");
+      const errorEstatura = document.getElementById("errorEstatura");
+
+      // Limpiar mensajes previos
+      errorPeso.textContent = "";
+      errorEstatura.textContent = "";
+      resultadoDiv.textContent = "";
+
+      // Validaciones
+      if (isNaN(peso) || peso <= 0) {
+        errorPeso.textContent = "⚠️ Ingresa un peso válido (mayor a 0).";
+        return;
+      }
+
+      if (isNaN(estatura) || estatura <= 0) {
+        errorEstatura.textContent = "⚠️ Ingresa una estatura válida (mayor a 0).";
+        return;
+      }
+
+      // Cálculo del IMC
+      const imc = peso / (estatura * estatura);
+      let interpretacion = "";
+
+      if (imc < 18.5) {
+        interpretacion = "Bajo peso";
+        resultadoDiv.style.color = "orange";
+      } else if (imc <= 24.9) {
+        interpretacion = "Peso saludable";
+        resultadoDiv.style.color = "green";
+      } else if (imc <= 29.9) {
+        interpretacion = "Sobrepeso";
+        resultadoDiv.style.color = "darkorange";
+      } else {
+        interpretacion = "Obesidad";
+        resultadoDiv.style.color = "red";
+      }
+
+      resultadoDiv.textContent = `Tu IMC es ${imc.toFixed(2)} → ${interpretacion}`;
+    });
+  </script>
+</body>
+</html>
+
